@@ -1,0 +1,24 @@
+[Unit]
+Description=WeChat Callback Service
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/callback-service
+ExecStart=/opt/callback-service/bin/callback-service -config /opt/callback-service/config.yaml
+Restart=on-failure
+RestartSec=5s
+StandardOutput=append:/opt/callback-service/logs/service.log
+StandardError=append:/opt/callback-service/logs/service-error.log
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/callback-service/logs
+
+[Install]
+WantedBy=multi-user.target

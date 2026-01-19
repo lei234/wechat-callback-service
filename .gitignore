@@ -1,0 +1,44 @@
+# 二进制文件
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# 测试文件
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Go工作区文件
+go.work
+
+# 依赖工具
+vendor/
+
+# 配置文件（敏感信息）
+config.local.yaml
+*.local.yaml
+
+# 日志文件
+logs/
+*.log
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker文件
+.dockerignore
+
+# 临时文件
+tmp/
+temp/
